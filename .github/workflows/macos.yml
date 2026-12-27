@@ -28,7 +28,7 @@ jobs:
           cd build/exporte
           for f in *; do echo "DATEI $f"; base64 -i "$f"; echo "ENDE"; done
   app:
-    runs-on: macos-15
+    runs-on: macos-15-intel # hier sind meist schneller Macs frei als mit Apple-Chip
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
