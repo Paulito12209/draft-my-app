@@ -468,8 +468,8 @@ final class AppModel: ObservableObject {
     func zoomToFit() {
         guard let screens = page?.screens, let first = screens.first else { offset = CGPoint(x: 80, y: 80); return }
         let all = screens.dropFirst().reduce(first.frame) { $0.union($1.frame) }
-        // Oben Platz für den Namen, unten für die Werkzeugleiste
-        let area = CGRect(x: 48, y: 56, width: max(100, canvasSize.width - 96), height: max(100, canvasSize.height - 56 - 96))
+        // Oben Platz für den Namen, unten für die beiden Leisten
+        let area = CGRect(x: 48, y: 56, width: max(100, canvasSize.width - 96), height: max(100, canvasSize.height - 56 - 146))
         scale = min(1, max(0.1, min(area.width / all.width, area.height / all.height)))
         offset = CGPoint(x: area.midX - all.midX * scale, y: area.midY - all.midY * scale)
     }

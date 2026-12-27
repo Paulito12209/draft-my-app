@@ -14,7 +14,7 @@ struct PreviewView: View {
             ZStack(alignment: .topLeading) {
                 Color.black
                 if let screen = model.selectedScreen {
-                    PreviewCanvas(screen: screen, model: model, selected: model.previewEditing ? model.selection.element : nil,
+                    PreviewCanvas(screen: screen, model: model, editing: model.previewEditing, selected: model.previewEditing ? model.selection.element : nil,
                                   onTap: tap, onHold: hold)
                 }
                 if let pen {
@@ -84,6 +84,7 @@ struct PreviewView: View {
 struct PreviewCanvas: NSViewRepresentable {
     let screen: Screen
     let model: AppModel
+    let editing: Bool
     let selected: UUID?
     let onTap: (UUID?) -> Void
     let onHold: (CGPoint, UUID) -> Void
@@ -105,11 +106,13 @@ final class PreviewNSView: NSView {
     override func viewDidMoveToWindow() { super.viewDidMoveToWindow(); window?.makeFirstResponder(self) }
     override func setFrameSize(_ newSize: NSSize) { super.setFrameSize(newSize); needsDisplay = true }
 
-    /// Originalgröße, und nur wenn der Platz fehlt kleiner
-    private var layout: (origin: CGPoint, scale: CGFloat) {
+    /// Originalgröße, und nur wenn der Platz fehlt kleiner. Beim Bearbeiten bleibt oben und unten Platz für die Leisten.
+    var layout: (origin: CGPoint, scale: CGFloat) {
         guard let size = content?.screen.size else { return (.zero, 1) }
-        let scale = min(1, (bounds.height - 24) / size.height, bounds.width / size.width)
-        return (CGPoint(x: (bounds.width - size.width * scale) / 2, y: (bounds.height - size.height * scale) / 2), scale)
+        let top: CGFloat = content?.editing == true ? 68 : 12, bottom: CGFloat = content?.editing == true ? 80 : 12
+        let height = bounds.height - top - bottom
+        let scale = min(1, height / size.height, bounds.width / size.width)
+        return (CGPoint(x: (bounds.width - size.width * scale) / 2, y: top + (height - size.height * scale) / 2), scale)
     }
 
     override func draw(_ dirtyRect: NSRect) {

@@ -126,7 +126,7 @@ final class CanvasNSView: NSView, NSTextViewDelegate {
         label.draw(at: CGPoint(x: frame.minX, y: frame.minY - bezel * model.scale - 25))
     }
 
-    private func viewRect(_ r: CGRect) -> CGRect {
+    func viewRect(_ r: CGRect) -> CGRect {
         CGRect(x: model.offset.x + r.minX * model.scale, y: model.offset.y + r.minY * model.scale,
                width: r.width * model.scale, height: r.height * model.scale)
     }

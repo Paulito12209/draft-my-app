@@ -44,10 +44,10 @@ jobs:
       - name: Bildschirmfotos
         run: |
           mkdir -p build/fotos
-          for s in canvas text slash empty preview preview-edit export; do
+          for s in canvas text slash empty preview preview-edit export eingaben; do
             "build/dd/Build/Products/Debug/Draft My App.app/Contents/MacOS/Draft My App" --shot $s > build/fotos/$s.log 2>&1 &
             pid=$!
-            sleep 6
+            [ $s = eingaben ] && sleep 9; sleep 6
             screencapture -x build/fotos/$s.png || true
             kill -0 $pid && kill $pid || echo "::error::App ist bei „$s“ abgestürzt"
             wait $pid 2>/dev/null || true
@@ -56,6 +56,7 @@ jobs:
         run: |
           cd build/fotos
           cat *.log
+          ! grep -q FEHLER eingaben.log || echo "::error::Eingabe-Test fehlgeschlagen"
           for f in *.png; do
             sips -s format jpeg -s formatOptions 70 "$f" --out "/tmp/${f%.png}.jpg" > /dev/null
             echo "DATEI ${f%.png}.jpg"; base64 -i "/tmp/${f%.png}.jpg"; echo "ENDE"
