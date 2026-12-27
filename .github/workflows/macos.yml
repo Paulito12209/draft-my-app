@@ -1,0 +1,50 @@
+# Baut und testet die Mac-App bei jeder Änderung. Die fertige App liegt danach beim Lauf unter „Artifacts“.
+name: macOS
+on:
+  push:
+    paths: ["apps/macos/**", "packages/DraftKit/**", ".github/workflows/macos.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kern testen
+        run: swift test --package-path packages/DraftKit
+        env:
+          DRAFT_EXPORT_DIR: ${{ github.workspace }}/build/exporte
+      - name: App bauen
+        run: |
+          for c in Debug Release; do
+            extra=""; [ $c = Release ] && extra="ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO"
+            eval xcodebuild -project apps/macos/DraftMyApp.xcodeproj -scheme DraftMyApp -configuration $c \
+              -destination "'generic/platform=macOS'" -derivedDataPath build/dd $extra -quiet build
+          done
+          ditto -c -k --keepParent "build/dd/Build/Products/Release/Draft My App.app" build/Draft-My-App-macOS.zip
+          codesign -dv "build/dd/Build/Products/Release/Draft My App.app"
+      - name: Bildschirmfotos
+        run: |
+          mkdir -p build/fotos
+          for s in canvas text slash empty preview preview-edit export; do
+            "build/dd/Build/Products/Debug/Draft My App.app/Contents/MacOS/Draft My App" --shot $s > build/fotos/$s.log 2>&1 &
+            pid=$!
+            sleep 6
+            screencapture -x build/fotos/$s.png || true
+            kill -0 $pid && kill $pid || echo "::error::App ist bei „$s“ abgestürzt"
+            wait $pid 2>/dev/null || true
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: Draft-My-App-macOS, path: build/Draft-My-App-macOS.zip }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruefung
+          path: |
+            build/fotos
+            build/exporte
