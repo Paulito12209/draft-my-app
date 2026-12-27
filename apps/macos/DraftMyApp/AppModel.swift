@@ -358,27 +358,27 @@ final class AppModel: ObservableObject {
     }
 
     /// Fügt ein Element in die Mitte des Screens ein. Ohne Screen öffnet sich zuerst die Rahmen-Auswahl.
-    func insert(_ make: (CGSize) -> Element) {
+    func insert(_ make: (_ w: Double, _ h: Double) -> Element) {
         slashAt = nil
         guard let screen = targetScreen else { openSlash(); return }
         pushUndo()
-        let new = make(screen.size)
+        let new = make(screen.size.width, screen.size.height)
         updateScreen(screen.id) { $0.elements.append(new) }
         selection = Selection(screen: screen.id, element: new.id)
         if new.kind == .text { editingText = new.id }
     }
 
     func insertText() {
-        insert { Templates.text("Text", x: 20, y: $0.height / 2 - 14, w: $0.width - 40, size: 20, weight: 500) }
+        insert { w, h in Templates.text("Text", x: 20, y: h / 2 - 14, w: w - 40, size: 20, weight: 500) }
     }
     func insertRect() {
-        insert { Templates.shape(name: "Fläche", x: $0.width / 2 - 80, y: $0.height / 2 - 60, w: 160, h: 120, color: "#CFE7E4", radius: 20) }
+        insert { w, h in Templates.shape(name: "Fläche", x: w / 2 - 80, y: h / 2 - 60, w: 160, h: 120, color: "#CFE7E4", radius: 20) }
     }
     func insertEllipse() {
-        insert { Templates.shape(.ellipse, name: "Kreis", x: $0.width / 2 - 60, y: $0.height / 2 - 60, w: 120, h: 120, color: "#CFE7E4") }
+        insert { w, h in Templates.shape(.ellipse, name: "Kreis", x: w / 2 - 60, y: h / 2 - 60, w: 120, h: 120, color: "#CFE7E4") }
     }
     func insertIcon(_ id: String) {
-        insert { Templates.icon(id, x: $0.width / 2 - 16, y: $0.height / 2 - 16, size: 32) }
+        insert { w, h in Templates.icon(id, x: w / 2 - 16, y: h / 2 - 16, size: 32) }
     }
 
     private func pickImage() -> (id: String, size: CGSize)? {
@@ -394,9 +394,11 @@ final class AppModel: ObservableObject {
         slashAt = nil
         guard targetScreen != nil else { openSlash(); return }
         guard let image = pickImage() else { return }
-        insert { screen in
-            let w = min(screen.width - 40, image.size.width), h = min(w * image.size.height / image.size.width, screen.height * 0.7)
-            var e = Templates.shape(.image, name: "Bild", x: (screen.width - w) / 2, y: (screen.height - h) / 2, w: w, h: h, color: "#C9D3D1", radius: 16)
+        let ratio = Double(image.size.height / image.size.width), width = Double(image.size.width)
+        insert { screenW, screenH in
+            let w = min(screenW - 40, width)
+            let h = min(w * ratio, screenH * 0.7)
+            var e = Templates.shape(.image, name: "Bild", x: (screenW - w) / 2, y: (screenH - h) / 2, w: w, h: h, color: "#C9D3D1", radius: 16)
             e.imageID = image.id
             return e
         }
