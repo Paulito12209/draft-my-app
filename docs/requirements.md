@@ -1,20 +1,22 @@
-# Requirements: Draft My App, Mockup-Tool als Claude-Artefakt
+# Requirements: Draft My App
 
 Name: **Draft My App**
 
-Stand: 27.12.2026 · Entwurf · Es ist noch nichts gebaut.
+Stand: 27.12.2026 · Der Prototyp für macOS ist in Arbeit.
 Mit **(Vorschlag)** markierte Punkte wurden im Gespräch nicht besprochen und brauchen dein Okay.
 
 ## 1. Zweck
 
 - **Ziel:** Schnell Handy-Mockups für eigene App-Ideen bauen, ohne zu coden.
 - **Zielgruppe:** Menschen ohne Technik-Hintergrund, die eine eigene App planen.
-- **Form:** Ein Claude-Artefakt, kostenlos und öffentlich per Link nutzbar.
+- **Form:** Native Apps in einem gemeinsamen Repo (Monorepo), kein Cross-Plattform. Zuerst macOS (Swift), danach iOS (Swift), Android (Kotlin) und Windows (C#). Das öffentliche Claude-Artefakt ist zurückgestellt.
 - **Leitidee:** Aufbau wie Notion, Fläche wie Figma. Man muss sich nur eine Taste merken: `/`.
 
 **Fertig ist der Prototyp, wenn** jemand ohne Erklärung einen Handy-Rahmen einfügt, ihn füllt, Text und Farbe ändert, die Vorschau öffnet und das Ergebnis exportiert, am Desktop und am Handy.
 
-## 2. Wichtigste Einschränkung
+## 2. Einschränkung des Claude-Artefakts (zurückgestellt)
+
+Gilt nur für das Artefakt. In den nativen Apps funktionieren Downloads für alle.
 
 **Wer das Artefakt nur über den öffentlichen Link öffnet, kann keine Dateien herunterladen.** Anthropic sperrt das für Personen außerhalb deiner Organisation ([Quelle](https://code.claude.com/docs/en/artifacts.md)). HTML-Datei, ZIP, Bilder und Projektdatei funktionieren also bei dir, aber nicht bei öffentlichen Besuchern.
 
@@ -35,7 +37,6 @@ Mit **(Vorschlag)** markierte Punkte wurden im Gespräch nicht besprochen und br
 - Kaum Rahmenlinien. Bereiche trennen sich über Farbabstufungen, der Fokus liegt auf dem Canvas.
 - Kein typischer KI-Look, keine unnötigen Erklärtexte.
 - Beim Bauen den Skill „Frontend Design“ von Anthropic verwenden.
-- Das Artefakt erkennt selbst, ob es am Desktop oder am Handy läuft.
 
 ## 4. Desktop
 
@@ -74,7 +75,7 @@ Quellen: [iPhone](https://screensizechecker.com/devices/iphone-viewport-sizes), 
 - **Start:** Die Sidebar ist die Startansicht. Eine Page öffnet sich im Vollbild.
 - **Canvas:** Zoomen und Verschieben mit zwei Fingern.
 - **Oben links:** immer der Menü-Button (zwei Striche), zurück zur Sidebar.
-- **Oben:** Titel, Teilen, Drei-Punkte-Menü.
+- **Oben:** Titel, Exportieren, Drei-Punkte-Menü.
 - **Unten:** schwebende, abgerundete Leiste mit Plus, Text, Formen, Bilder und Play. Plus öffnet dieselben Vorschläge wie `/`.
 - **Bei Text:** Die Leiste wandert über die Tastatur und zeigt rechts abgetrennt einen Button zum Ausblenden.
 - **Leer/Gefüllt:** erscheint beim Antippen des Rahmens, weil es am Handy kein Hovern gibt **(Vorschlag)**.
@@ -82,7 +83,7 @@ Quellen: [iPhone](https://screensizechecker.com/devices/iphone-viewport-sizes), 
 ## 6. Page-Kopf (Desktop und Handy)
 
 - **Titel:** Standard ist „Ohne Titel“ in Grau. Antippen macht ihn bearbeitbar.
-- **Teilen:** öffnet den Export (Abschnitt 9).
+- **Exportieren:** öffnet den Export (Abschnitt 9).
 - **Drei Punkte:** Anpinnen, In Ordner verschieben, Duplizieren, Umbenennen, Löschen.
 
 ## 7. Vorschau und Bearbeiten
@@ -140,17 +141,13 @@ Quellen: [iPhone](https://screensizechecker.com/devices/iphone-viewport-sizes), 
 
 ## 10. Speicherung
 
-- Alles wird automatisch lokal im Browser gespeichert. Das übersteht auch neue Versionen des Artefakts.
-- **Keine Synchronisierung:** Handy und Mac haben getrennte Daten. Der Umzug geht nur über die Projektdatei.
-- **Risiko:** Browser dürfen lokale Daten löschen, etwa bei Speichermangel oder [längerer Nichtnutzung](https://webkit.org/?p=14403). Die App soll deshalb ab und zu dezent an eine Sicherung erinnern **(Vorschlag)**.
-- Lässt der Browser kein Speichern zu, sagt die App das deutlich **(Vorschlag)**.
+- Die Mac-App speichert automatisch in einem Ordner auf dem Rechner. Den Ordner kannst du selbst wählen.
+- **Keine Synchronisierung:** Handy und Mac haben getrennte Daten. Der Umzug geht über die Sicherungsdatei.
 
 **Später**
-- Ordner auf dem Rechner wählen. Im Browser geht das nur in Chrome und Edge und im Artefakt voraussichtlich gar nicht.
-- Dafür gibt es zwei Wege: eine eigene Desktop-App (z. B. Tauri) oder das Artefakt über die Claude-Desktop-App installieren. Installierte Artefakte können auf Dateien zugreifen. Ob das auch für öffentliche Nutzer geht, ist ungeprüft.
 - Cloud-Speicherung.
 
-## 11. Öffentlich teilen
+## 11. Öffentlich teilen (nur Artefakt, zurückgestellt)
 
 - Neue Artefakte sind privat. Den öffentlichen Link schaltest du selbst über „Teilen“ frei.
 - Besucher sehen deine Pages nicht. Jeder arbeitet nur mit seinen eigenen Daten im eigenen Browser.
@@ -160,6 +157,7 @@ Quellen: [iPhone](https://screensizechecker.com/devices/iphone-viewport-sizes), 
 ## 12. Offene Fragen und Logiklücken
 
 **Entschieden am 27.12.2026**
+- Monorepo mit echten nativen Apps, zuerst macOS.
 - Öffentliche Besucher kopieren, statt herunterzuladen, bis es die native App gibt.
 - Die App wird neu gebaut.
 - Eine Page kann mehrere frei verschiebbare Screens haben.
@@ -186,6 +184,5 @@ Quellen: [iPhone](https://screensizechecker.com/devices/iphone-viewport-sizes), 
 - Abläufe, Pfeile oder Klickpfade zwischen Screens
 - Chat oder KI-Erzeugung von Layouts
 - Konten, Cloud, Synchronisierung und gemeinsames Bearbeiten
-- Ordner-Zugriff und native App (kommt später)
 - Auto-Layouts und Komponenten in Figma
 - Fertige, funktionierende Apps: Der Code-Export ist ein Mockup
