@@ -22,6 +22,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: exporte, path: build/exporte }
+      # Kleine Kopien im Protokoll, damit sich das Ergebnis ohne Download prüfen lässt
+      - name: Exporte ins Protokoll
+        run: |
+          cd build/exporte
+          for f in *; do echo "DATEI $f"; base64 -i "$f"; echo "ENDE"; done
   app:
     runs-on: macos-15
     timeout-minutes: 30
@@ -46,6 +51,14 @@ jobs:
             screencapture -x build/fotos/$s.png || true
             kill -0 $pid && kill $pid || echo "::error::App ist bei „$s“ abgestürzt"
             wait $pid 2>/dev/null || true
+          done
+      - name: Bildschirmfotos ins Protokoll
+        run: |
+          cd build/fotos
+          cat *.log
+          for f in *.png; do
+            sips -s format jpeg -s formatOptions 70 "$f" --out "/tmp/${f%.png}.jpg" > /dev/null
+            echo "DATEI ${f%.png}.jpg"; base64 -i "/tmp/${f%.png}.jpg"; echo "ENDE"
           done
       - uses: actions/upload-artifact@v4
         with: { name: Draft-My-App-macOS, path: build/Draft-My-App-macOS.zip }
