@@ -372,10 +372,10 @@ final class AppModel: ObservableObject {
         insert { w, h in Templates.text("Text", x: 20, y: h / 2 - 14, w: w - 40, size: 20, weight: 500) }
     }
     func insertRect() {
-        insert { w, h in Templates.shape(name: "Fläche", x: w / 2 - 80, y: h / 2 - 60, w: 160, h: 120, color: "#CFE7E4", radius: 20) }
+        insert { w, h in Templates.shape(name: "Fläche", x: w / 2 - 80, y: h / 2 - 60, w: 160, h: 120, color: "#E1E1E6", radius: 20) }
     }
     func insertEllipse() {
-        insert { w, h in Templates.shape(.ellipse, name: "Kreis", x: w / 2 - 60, y: h / 2 - 60, w: 120, h: 120, color: "#CFE7E4") }
+        insert { w, h in Templates.shape(.ellipse, name: "Kreis", x: w / 2 - 60, y: h / 2 - 60, w: 120, h: 120, color: "#E1E1E6") }
     }
     func insertIcon(_ id: String) {
         insert { w, h in Templates.icon(id, x: w / 2 - 16, y: h / 2 - 16, size: 32) }
@@ -398,7 +398,7 @@ final class AppModel: ObservableObject {
         insert { screenW, screenH in
             let w = min(screenW - 40, width)
             let h = min(w * ratio, screenH * 0.7)
-            var e = Templates.shape(.image, name: "Bild", x: (screenW - w) / 2, y: (screenH - h) / 2, w: w, h: h, color: "#C9D3D1", radius: 16)
+            var e = Templates.shape(.image, name: "Bild", x: (screenW - w) / 2, y: (screenH - h) / 2, w: w, h: h, color: "#C8C8CE", radius: 16)
             e.imageID = image.id
             return e
         }

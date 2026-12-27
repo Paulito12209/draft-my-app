@@ -3,18 +3,18 @@ import Foundation
 /// Fertige Inhalte. Farben und Texte der Vorlage „Gefüllt“ kannst du hier ändern.
 public enum Templates {
     /// Hauptfarbe der Vorlage (Logo und aktiver Knopf unten)
-    static let brand = "#1F6F78"
+    static let brand = "#007AE5"
     /// Überschriften
-    static let ink = "#14201F"
+    static let ink = "#141416"
     /// Unwichtiger Text
-    static let quiet = "#6C7B7A"
+    static let quiet = "#6E6E76"
     /// Hintergrund der Card
-    static let card = "#EEF2F1"
+    static let card = "#F2F2F4"
     /// Hintergrund der unteren Navigation
-    static let bar = "#F8FAF9"
+    static let bar = "#FAFAFB"
 
     public static func text(_ string: String, x: Double, y: Double, w: Double, size: Double, weight: Int = 400,
-                            color: String = "#14201F", align: Element.Align = .left) -> Element {
+                            color: String = "#141416", align: Element.Align = .left) -> Element {
         var e = Element(.text, name: string, x: x, y: y, w: w, h: 0)
         e.text = string; e.fontSize = size; e.weight = weight; e.color = color; e.align = align
         e.fitText()
@@ -28,7 +28,7 @@ public enum Templates {
         return e
     }
 
-    public static func icon(_ icon: String, x: Double, y: Double, size: Double = 24, color: String = "#14201F") -> Element {
+    public static func icon(_ icon: String, x: Double, y: Double, size: Double = 24, color: String = "#141416") -> Element {
         var e = Element(.icon, name: Icons.title(icon), x: x, y: y, w: size, h: size)
         e.icon = icon; e.color = color
         return e

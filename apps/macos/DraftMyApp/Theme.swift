@@ -15,9 +15,9 @@ import SwiftUI
  * active      -> Zeile unter der Maus oder ausgewählte Seite
  * text        -> normaler Text
  * quiet       -> unwichtiger Text und Symbole
- * play        -> Play-Knopf und "Speichern"
+ * play        -> Neonblau für Play-Knopf und "Speichern"
  * onPlay      -> Symbol und Text auf dem Play-Knopf
- * selection   -> Umrandung um ausgewählte Elemente
+ * selection   -> Neonblau für die Umrandung ausgewählter Elemente
  * sidebarWidth -> Breite der Seitenleiste
  * row         -> Höhe einer Zeile in der Seitenleiste
  * small / normal -> Schriftgrößen der Oberfläche
@@ -26,16 +26,16 @@ import SwiftUI
  * packages/DraftKit/Sources/DraftKit/Templates.swift
  */
 enum Theme {
-    static let canvas = Color(hex: "#141B1C")
-    static let dots = Color(hex: "#263334")
-    static let sidebar = Color(hex: "#1B2425")
-    static let raised = Color(hex: "#273334")
-    static let active = Color(hex: "#324142")
-    static let text = Color(hex: "#E7EDEC")
-    static let quiet = Color(hex: "#96A6A5")
-    static let play = Color(hex: "#F0B072")
-    static let onPlay = Color(hex: "#2A1A08")
-    static let selection = Color(hex: "#6FC3D6")
+    static let canvas = Color(hex: "#0B0B0D")
+    static let dots = Color(hex: "#232326")
+    static let sidebar = Color(hex: "#131315")
+    static let raised = Color(hex: "#1F1F22")
+    static let active = Color(hex: "#2E2E33")
+    static let text = Color(hex: "#ECECEF")
+    static let quiet = Color(hex: "#9C9CA5")
+    static let play = Color(hex: "#1FB6FF")
+    static let onPlay = Color(hex: "#00131F")
+    static let selection = Color(hex: "#1FB6FF")
 
     static let sidebarWidth: CGFloat = 244
     static let row: CGFloat = 30
@@ -43,9 +43,9 @@ enum Theme {
     static let normal: CGFloat = 13.5
 
     /// Farben, die beim Bearbeiten zur Auswahl stehen
-    static let swatches = ["#FFFFFF", "#EEF2F1", "#C9D3D1", "#6C7B7A", "#14201F", "#000000",
-                           "#1F6F78", "#2F6FDE", "#6C4FD3", "#C93F6B", "#D9542B", "#E9A93A",
-                           "#3E8E5A", "#CFE7E4", "#DCE6FB", "#E6DFFA", "#FADDE6", "#FBE9CF"]
+    static let swatches = ["#FFFFFF", "#F2F2F4", "#C8C8CE", "#6E6E76", "#141416", "#000000",
+                           "#1FB6FF", "#007AE5", "#6C4FD3", "#C93F6B", "#D9542B", "#E9A93A",
+                           "#3E8E5A", "#D3EFFF", "#DCE6FB", "#E6DFFA", "#FADDE6", "#FBE9CF"]
 }
 
 extension Color {

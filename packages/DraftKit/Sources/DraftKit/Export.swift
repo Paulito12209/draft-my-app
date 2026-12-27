@@ -74,7 +74,7 @@ public enum Export {
 
     static let baseCSS = """
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; background: #DDE3E2; font-family: Inter, -apple-system, system-ui, sans-serif; line-height: \(TextLayout.lineHeight); }
+    body { min-height: 100vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; background: #E1E1E5; font-family: Inter, -apple-system, system-ui, sans-serif; line-height: \(TextLayout.lineHeight); }
     .screen { position: relative; overflow: hidden; flex: none; }
     .screen > * { position: absolute; }
     .text { white-space: pre; }

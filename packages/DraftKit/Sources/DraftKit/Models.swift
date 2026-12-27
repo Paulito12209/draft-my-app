@@ -14,7 +14,7 @@ public struct Element: Codable, Identifiable, Equatable {
     public var w: Double
     public var h: Double
     /// Füllfarbe, bei Text und Symbolen die Schrift- bzw. Linienfarbe
-    public var color = "#E9ECEF"
+    public var color = "#E8E8EC"
     public var radius = 0.0
     public var text = ""
     public var fontSize = 17.0

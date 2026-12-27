@@ -109,9 +109,9 @@ final class CanvasNSView: NSView, NSTextViewDelegate {
                            cornerHeight: d.corner + bezel, transform: nil)
         c.saveGState()
         c.setShadow(offset: CGSize(width: 0, height: -18 * model.scale), blur: 50 * model.scale, color: NSColor.black.withAlphaComponent(0.45).cgColor)
-        c.setFillColor(Hex.cgColor("#080C0C")); c.addPath(outer); c.fillPath()
+        c.setFillColor(Hex.cgColor("#050506")); c.addPath(outer); c.fillPath()
         c.restoreGState()
-        c.setStrokeColor(Hex.cgColor("#465556")); c.setLineWidth(1.5); c.addPath(outer); c.strokePath()
+        c.setStrokeColor(Hex.cgColor("#56565E")); c.setLineWidth(1.5); c.addPath(outer); c.strokePath()
 
         c.addPath(CGPath(roundedRect: rect, cornerWidth: d.corner, cornerHeight: d.corner, transform: nil)); c.clip()
         Renderer.draw(screen, in: c, images: model.store.image, hiding: model.editingText)
