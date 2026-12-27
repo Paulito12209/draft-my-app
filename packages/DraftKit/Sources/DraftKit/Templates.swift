@@ -36,7 +36,7 @@ public enum Templates {
 
     /// Header mit Logo und Burgermenü, H1-Titel, Card und untere Navigation mit 4 Knöpfen.
     public static func filled(for d: Device) -> [Element] {
-        let w = d.size.width, h = d.size.height, m = 20.0
+        let w = Double(d.size.width), h = Double(d.size.height), m = 20.0
         var out: [Element] = []
 
         let top = d.safeTop + 6
